@@ -337,6 +337,7 @@
   var middle = function (l) { var v = l.slice().sort(function (a, b) { return a - b; }), h = v.length >> 1; return v.length % 2 ? v[h] : (v[h - 1] + v[h]) / 2; };
   var before = middle(ANANT_BEFORE), mine = middle(ANANT), bestBefore = Math.max.apply(0, ANANT_BEFORE);
   $('was').textContent = short(before); $('is').textContent = short(mine);
+  $('was2').textContent = short(before); $('is2').textContent = short(mine);
   $('count').textContent = ANANT.length; $('count0').textContent = ANANT_BEFORE.length; $('checked').textContent = VIEWS_CHECKED;
   $('beat').textContent = ANANT.filter(function (n) { return n > bestBefore; }).length;
   /* the number climbs from the old one to the new one, once */

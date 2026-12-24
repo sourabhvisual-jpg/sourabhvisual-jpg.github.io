@@ -28,7 +28,7 @@ var STORY = [
   { youtube: "sE8l3t6vwM0", preview: "anant-auction-winners", shape: "wide", title: "IPL 2027 Auction Winners", client: "Anant Tyagi" },
   { file: "scott-boland",   shape: "tall", title: "Scott Boland",   client: "Shivani Shukla" },
   { youtube: "h6UDEd2xo5w", preview: "anant-psl",             shape: "wide", title: "IPL Stars Moving to PSL",  client: "Anant Tyagi" },
-  { file: "manish-pandey",  shape: "tall", title: "Manish Pandey, The Unfinished Stories", client: "Shivani Shukla for Crex" },
+  { file: "manish-pandey",  shape: "tall", title: "Manish Pandey", client: "Shivani Shukla for Crex" },
   { youtube: "lZT1r3gRUt4", preview: "anant-break-the-bank",  shape: "wide", title: "Who Will Break the Bank?", client: "Anant Tyagi, 166K views" },
   { file: "before-after",   shape: "tall", title: "Before → After", client: "Shivani Shukla, raw vs edited" }
 ];

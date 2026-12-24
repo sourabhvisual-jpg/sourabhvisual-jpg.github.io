@@ -37,9 +37,10 @@ section{position:relative;overflow-x:clip}
 /* ---------- showreel ---------- */
 .hero{background:var(--ink);color:#fff}
 .hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
-.hero-text{padding:clamp(20px,3vw,44px) clamp(20px,2.6vw,40px) clamp(24px,3vw,40px) var(--g);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(16px,1.8vw,26px)}
-.hero h1{font-size:clamp(38px,4.55vw,76px)}
+.hero-text{padding:clamp(20px,3vw,44px) clamp(20px,2.6vw,40px) clamp(20px,2vw,40px) var(--g);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(14px,1.3vw,26px)}
+.hero h1{font-size:clamp(36px,4.1vw,76px)}
 .hero-text p{color:#c9ccd4;font-size:clamp(17px,1.25vw,19px);max-width:34em}
+.hero-text .proof{color:#fff;font-size:clamp(18px,1.45vw,22px);font-weight:620;line-height:1.35;text-wrap:balance}.proof a{text-decoration:none}.proof a:hover{text-decoration:underline;text-underline-offset:4px}.proof .hot{color:var(--orange)}
 .hero .btn{background:#fff;color:var(--ink)}.hero .btn.line{background:none;color:#fff}
 .viewer{width:min(65vw,calc((100svh - var(--bar) - 176px)*16/9));min-width:420px;aspect-ratio:16/9;background:#000 center/cover}
 .viewer video{width:100%;height:100%;object-fit:cover;object-position:10% 50%;cursor:pointer}
@@ -158,7 +159,8 @@ section{position:relative;overflow-x:clip}
 /* ---------- contact ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px clamp(28px,5vw,88px)}
 .contact>div>p{margin-top:20px;font-size:18px;max-width:28em}
-.direct{margin-top:28px;display:grid;font-size:18px;font-weight:600}
+.dm{margin-top:24px}
+.direct{margin-top:16px;display:grid;font-size:18px;font-weight:600}
 .direct a{display:inline-flex;align-items:center;min-height:46px;overflow-wrap:anywhere;text-underline-offset:4px}
 form{background:#fff;border-radius:10px;padding:clamp(20px,2.6vw,38px)}
 fieldset{border:0;margin:0;padding:0}legend{font-size:21px;font-weight:680;padding:0;margin-bottom:14px}
@@ -201,15 +203,16 @@ body:has(dialog[open]){overflow:hidden}
   body{font-size:16px}:root{--bar:60px}
   .kind{font-size:11.4vw}
   .hero-top{display:block}.hero-text{padding:20px var(--g) 18px;gap:12px}.hero h1{font-size:clamp(33px,9.6vw,46px)}
-  .hero-text p{font-size:16px}.hero-top{position:relative}
+  .scene{height:200svh}
+  .hero-text p{font-size:16px}.hero-text .proof{font-size:17px}.hero-top{position:relative}
   .hero-text .row{position:absolute;z-index:2;left:var(--g);bottom:14px}.hero-text .row .btn{display:none}.hero-text .row #loud{display:inline-flex;min-height:46px;padding:0 18px;background:var(--ink);box-shadow:none}
-  .viewer{width:100%;min-width:0;aspect-ratio:auto;height:clamp(330px,calc(100svh - 385px),600px)}
+  .viewer{width:100%;min-width:0;aspect-ratio:auto;height:clamp(330px,calc(100svh - 443px),600px)}
   .viewer video{object-position:50% 12%}.viewer{background-position:50% 12%}
   .hint{display:none}.transport{gap:2px;padding-inline:6px var(--g)}.tc{min-width:4.6em;font-size:16px;margin-left:2px}.now{flex:1;justify-content:flex-start;font-size:15px}.now u{margin-left:auto}
   .tl-in{width:calc(var(--beats)*44px)}.ph{left:50%;margin-left:-1px}
   .roll li{gap:14px 16px;align-items:start}.roll li>div:last-child{grid-column:1/-1}.jump{font-size:17vw}.logos img{height:26px}.logos .crex{height:40px}
   /* coaches of two heights, both standing on the rail */
-  .train{--h:56vw}.car.tall{--h:92vw}.car{padding-right:10px}.car .txt{height:80px}.train-bar span{font-size:15px}
+  .train{--h:56vw}.car.tall{--h:92vw}.car{padding-right:10px}.car .txt{height:88px}.train-bar span{font-size:15px}
   .screen{height:62vw;min-height:0}.screen .clip::after{width:50px;height:50px;background-size:28px;bottom:16px}
   .bill{grid-template-columns:minmax(0,1fr);gap:10px}.bill button{padding:14px 0 10px}
   .cmp{aspect-ratio:3/2}.cmp-line b{width:52px;height:52px;margin:-26px}
