@@ -147,8 +147,12 @@ section{position:relative;overflow-x:clip}
 .plans h3{font-size:clamp(25px,3vw,42px);font-weight:720;font-stretch:108%;letter-spacing:-.03em;line-height:1.02}
 .plans span{font-weight:620;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 @media(hover:hover){.plans a:hover{padding-inline:26px;}.plans a:hover::before{transform:none}}
-.about{padding-top:clamp(64px,8vw,128px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,2.4fr);gap:28px clamp(24px,4vw,64px);padding-bottom:clamp(64px,8vw,128px)}
-.about div{display:grid;gap:16px;font-size:19px}
+.about{padding-top:clamp(64px,8vw,128px);display:grid;grid-template-columns:clamp(200px,24vw,380px) minmax(0,1fr) auto;gap:28px clamp(28px,5vw,88px);align-items:center;padding-bottom:clamp(64px,8vw,128px)}
+.about div{display:grid;gap:16px;font-size:19px;max-width:38em}.about h2{margin-bottom:8px}
+.me{display:grid;gap:16px;justify-items:center;font-size:19px;font-weight:640;text-decoration:none}
+.me img{width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 0 var(--orange);transition:box-shadow .25s var(--ease)}
+.me span{display:flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:4px}.me svg{width:24px;height:24px}
+.me:hover img,.me:focus-visible img{box-shadow:0 0 0 8px var(--orange)}
 .tools{font-size:19px;font-weight:620;display:grid;gap:6px;align-content:start}
 
 /* ---------- contact ---------- */
@@ -187,7 +191,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:900px){
   .head,.contact,.duel{grid-template-columns:minmax(0,1fr)}
   .roll li{grid-template-columns:auto minmax(0,1fr)}.roll li>div:last-child{grid-column:2}
-  .about{grid-template-columns:minmax(0,1fr)}.tools{display:flex;flex-wrap:wrap;gap:4px 20px}
+  .about{grid-template-columns:clamp(150px,28vw,240px) minmax(0,1fr);align-items:start}.tools{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 20px}
   .plans a{grid-template-columns:minmax(0,1fr) auto}.plans h3{grid-column:1/-1}
   .scene{height:300svh}.scene-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-top:22px;gap:14px;align-items:start}
   .scene-text{gap:10px}.scene-text p{font-size:16px}.scene-text .small{display:none}.scene-text .btn{min-height:46px}
@@ -210,6 +214,7 @@ body:has(dialog[open]){overflow:hidden}
   .bill{grid-template-columns:minmax(0,1fr);gap:10px}.bill button{padding:14px 0 10px}
   .cmp{aspect-ratio:3/2}.cmp-line b{width:52px;height:52px;margin:-26px}
   .fields{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr)}.tools{grid-column:auto}.me{width:min(58vw,240px)}
   form .row .btn{flex:1 1 100%}
 }
 @media(min-width:761px) and (max-width:900px){.hero-text p{font-size:16px}}
