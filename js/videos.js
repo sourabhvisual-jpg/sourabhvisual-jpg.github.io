@@ -11,13 +11,14 @@
      preview: "name"       the silent moving preview and the cover:
                            media/loop/name.mp4 and media/poster/name.jpg
                            (leave it out when it is the same as file)
+     phone: "name"         optional: the tall version of a wide file, shown on phones
    ============================================================ */
 
 /* Motion graphics: my own Vox-style clips, 4 seconds each, no sound. They repeat when opened (short: true). */
 var MOTION = [
-  { file: "vox-titanic-wide",      shape: "wide", short: true, title: "The only voyage of the Titanic", client: "My own Vox-style clip" },
+  { file: "vox-titanic-wide",      phone: "vox-titanic",      shape: "wide", short: true, title: "The only voyage of the Titanic", client: "My own Vox-style clip" },
   { file: "vox-octopus",           shape: "tall", short: true, title: "An octopus has three hearts",    client: "My own Vox-style clip" },
-  { file: "vox-first-flight-wide", shape: "wide", short: true, title: "The first flight",               client: "My own Vox-style clip" },
+  { file: "vox-first-flight-wide", phone: "vox-first-flight", shape: "wide", short: true, title: "The first flight",               client: "My own Vox-style clip" },
   { file: "vox-everest",           shape: "tall", short: true, title: "Mount Everest",                 client: "My own Vox-style clip" }
 ];
 

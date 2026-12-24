@@ -204,6 +204,77 @@
     face(); trains.push(function () { speed = small.matches ? 30 : 46; measure(); if (W) place(); });
   }
 
+  /* ---------- the train on phones ----------
+     Every coach on a phone line has the same size. The train rolls in, stops with one
+     whole video in the middle, lets it play, then rolls on to the next one. */
+  function upright(v) { return v.phone ? Object.assign({}, v, { file: v.phone, preview: '', shape: 'tall' }) : v; }
+  function stops(host, list) {
+    var view = el('div', 'view'), rail = el('div', 'rail'), foot = el('div', 'wrap foot'), cap = el('div', 'cap'), name = el('h4'), who = el('p');
+    host.setAttribute('role', 'group'); host.setAttribute('aria-label', host.dataset.label);
+    if (host.dataset.title) host.append(el('h3', 'wrap', host.dataset.title));
+    var n = list.length, cars = list.map(function (v) { var c = clip(v); view.append(c); return c; });
+    var icon = function (d, c) { return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (c ? ' class="' + c + '"' : '') + '><path d="' + d + '"/></svg>'; };
+    var hold = el('button'), prev = el('button'), next = el('button');
+    hold.innerHTML = icon('M6 5h4.2v14H6zM13.8 5H18v14h-4.2z', 't-stop') + icon('M7 4.5v15l13-7.5z', 't-go');
+    prev.innerHTML = icon('M16 5v14L6 12z'); next.innerHTML = icon('M8 5v14l10-7z');
+    prev.setAttribute('aria-label', 'Previous video'); next.setAttribute('aria-label', 'Next video');
+    cap.append(name, who); foot.append(cap); [hold, prev, next].forEach(function (b) { b.type = 'button'; if (b !== hold || !calm) foot.append(b); });
+    rail.append(el('i')); host.append(view, rail, foot);
+    new IntersectionObserver(function (es, me) { if (es[0].isIntersecting) { me.disconnect(); all('img', view).forEach(function (i) { i.loading = 'eager'; }); } }, { rootMargin: '150% 0px' }).observe(host);
+
+    var P = 1, at = 0, from = 0, to = 0, t0 = 0, T = 0, moving = false, chosen = false, stopped = calm, drag = null, noClick = false, timer = 0, cur = -1, playing = -1;
+    var mod = function (i) { return ((i % n) + n) % n; };
+    function face() { host.classList.toggle('held', stopped); hold.setAttribute('aria-label', stopped ? 'Start the line' : 'Stop the line'); }
+    function place() {
+      cars.forEach(function (c, i) {
+        var off = mod(i - at + n / 2) - n / 2;
+        c.style.transform = 'translate3d(' + (off * P).toFixed(2) + 'px,0,0)'; c.style.visibility = Math.abs(off) < 1.2 ? 'visible' : 'hidden';
+      });
+      rail.style.backgroundPositionX = (-at * P).toFixed(2) + 'px';
+      var k = mod(Math.round(at));
+      if (k !== cur) { cur = k; name.textContent = list[k].title; who.textContent = list[k].client; cars.forEach(function (c, i) { c.tabIndex = i === k ? 0 : -1; c.toggleAttribute('aria-hidden', i !== k); if (i !== k) c.setAttribute('aria-hidden', 'true'); }); }
+    }
+    /* the video at the platform plays from its first frame; the one before it is stopped out of sight */
+    function arrive() {
+      host.classList.add('in'); if (!chosen) return;
+      if (playing !== cur) { if (playing >= 0) run(cars[playing], false); var v = cars[cur].querySelector('video'); if (v && v.src) v.currentTime = 0; playing = cur; }
+      run(cars[cur], true); wait(0);
+    }
+    function wait(extra) {
+      clearTimeout(timer); if (stopped || !chosen) return;
+      var v = cars[cur].querySelector('video'), len = v && v.duration ? v.duration * 1000 : 5000;
+      timer = setTimeout(function () { if (dlg.open || drag || moving) return wait(0); go(1, 1150); }, clamp(len, 5000, 9000) + extra);
+    }
+    function go(d, ms) { clearTimeout(timer); host.classList.remove('in'); from = at; to = Math.round(moving ? to : at) + d; roll(ms); }
+    function roll(ms) { T = calm ? 1 : ms; t0 = performance.now(); if (!moving) { moving = true; requestAnimationFrame(frame); } }
+    function frame(now) {
+      if (drag && drag.moved) { moving = false; return; }
+      var u = clamp((now - t0) / T, 0, 1), e = T > 800 ? (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2) : 1 - Math.pow(1 - u, 3);
+      at = from + (to - from) * e; if (u === 1) { at = to = mod(to); moving = false; }
+      place(); if (moving) requestAnimationFrame(frame); else arrive();
+    }
+    hold.addEventListener('click', function () { stopped = !stopped; face(); if (stopped) clearTimeout(timer); else go(1, 1150); });
+    prev.addEventListener('click', function () { go(-1, 520); }); next.addEventListener('click', function () { go(1, 520); });
+    view.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { id: e.pointerId, x0: e.clientX, at: at, px: e.clientX, pt: e.timeStamp, v: 0, moved: false }; });
+    view.addEventListener('pointermove', function (e) {
+      if (!drag) return; var dx = e.clientX - drag.x0;
+      if (!drag.moved && Math.abs(dx) > 7) { drag.moved = true; drag.at = at; drag.x0 = e.clientX; dx = 0; clearTimeout(timer); host.classList.remove('in'); view.setPointerCapture(drag.id); }
+      if (!drag.moved) return;
+      var dt = Math.max(1, e.timeStamp - drag.pt); drag.v = drag.v * .5 + (e.clientX - drag.px) / dt * .5; drag.px = e.clientX; drag.pt = e.timeStamp;
+      at = drag.at - clamp(dx / P, -1, 1); place();
+    });
+    function drop(e) {
+      if (!drag) return; var d = drag, base = Math.round(d.at), dx = e.clientX - d.x0; drag = null; if (!d.moved) return;
+      noClick = true; setTimeout(function () { noClick = false; }, 60);
+      from = at; to = e.type === 'pointerup' && (Math.abs(dx) > P * .28 || Math.abs(d.v) > .3 && dx * d.v > 0) ? base - Math.sign(dx) : base; roll(420);
+    }
+    view.addEventListener('pointerup', drop); view.addEventListener('pointercancel', drop);
+    view.addEventListener('click', function (e) { if (noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+    addSpot(view, function (on) { chosen = on; if (on) { if (!moving && !drag) arrive(); } else { clearTimeout(timer); if (playing >= 0) run(cars[playing], false); } });
+    function measure() { var W = view.clientWidth; if (!W) return; P = (W + cars[0].offsetWidth) / 2 + 2; place(); }
+    face(); host.classList.add('in'); measure(); trains.push(measure);
+  }
+
   /* ---------- the documentary screen ---------- */
   (function () {
     var films = [], cur = 0, on = false;
@@ -328,7 +399,7 @@
     var s = shots[onShot]; if (!s) return;
     if (s.link[0] === '#') document.querySelector(s.link).scrollIntoView();
     else if (s.link.slice(0, 3) === 'yt:') open({ youtube: s.link.slice(3), shape: 'wide', title: s.name });
-    else open(MOTION.concat(STORY, DOCS).filter(function (f) { return f.file === s.link; })[0]);
+    else { var hit = MOTION.concat(STORY, DOCS).filter(function (f) { return f.file === s.link; })[0]; open(small.matches ? upright(hit) : hit); }
   });
   addSpot($('viewer'), function (on) { heroIn = on; wake(); });
   reel.addEventListener('seeked', draw);
@@ -397,8 +468,12 @@
     if (calm) p = .16;
     var a = clamp(p / .66, 0, 1), q = 1 - smooth(a * .94 + (a === 1 ? .06 : 0)), wide = innerWidth > 900;
     if (a > .995) q = 0;
-    world.style.transform = 'translateX(' + (wide ? 2 * q : 1 * q) + 'vw) rotateX(' + ((wide ? 16 : 12) * q + ty * (.35 + q)) + 'deg) rotateY(' + ((wide ? -36 : -30) * q - come * 14 + tx * (.35 + q)) + 'deg) scale(' + (1 - (wide ? .34 : .44) * q) + ')';
-    var spread = wide ? 1.15 : 1;
+    /* on phones the papers draw in early, so every piece stays on the screen while it flies */
+    var ph = small.matches, dip = ph ? Math.min(1, q * 2.2) : 0;
+    world.style.transform = ph
+      ? 'translate(' + -4 * dip + 'vw,' + 3 * dip + 'vh) rotateX(' + 12 * q + 'deg) rotateY(' + (-28 * q - come * 10) + 'deg) scale(' + (1 - .37 * dip - .15 * q) + ')'
+      : 'translateX(' + (wide ? 2 * q : 1 * q) + 'vw) rotateX(' + ((wide ? 16 : 12) * q + ty * (.35 + q)) + 'deg) rotateY(' + ((wide ? -36 : -30) * q - come * 14 + tx * (.35 + q)) + 'deg) scale(' + (1 - (wide ? .34 : .44) * q) + ')';
+    var spread = wide ? 1.15 : ph ? .9 : 1;
     sheets.forEach(function (s) {
       var u = 1 - smooth((a - s.k * .42) / .56), side = s.i % 2 ? 1 : -1;
       s.im.style.transform = 'translate(-50%,-50%) translate3d(' + (s.x + u * s.x * .16) * S + 'px,' + (-s.y - u * s.y * .1) * S + 'px,' + (s.z + (s.z + 40) * spread * u) * S + 'px) rotate(' + (-s.r + side * 5 * u * (s.i ? 1 : 0)) + 'deg)';
@@ -415,6 +490,13 @@
   if (hover && !calm) scene.addEventListener('pointermove', function (e) { gx = (e.clientX / innerWidth - .5) * 14; gy = -(e.clientY / innerHeight - .5) * 10; askPose(); });
 
   train($('trainMotion'), MOTION); train($('trainStory'), STORY);
+  /* phones get their own lines, built the first time they are needed */
+  var stopsBuilt = false;
+  function phoneLines() {
+    if (stopsBuilt || !small.matches) return; stopsBuilt = true;
+    stops($('stopsMotion'), MOTION.map(upright));
+    ['wide', 'tall'].forEach(function (s, i) { stops($(['stopsLong', 'stopsReels'][i]), STORY.filter(function (v) { return v.shape === s; })); });
+  }
 
   /* ---------- header: the page as a timeline ---------- */
   var secs = all('main > section'), bar = $('pagebar'), links = all('#menu a'), segs = secs.map(function (s) { var b = el('b'); bar.insertBefore(b, $('pagehead')); return b; }), tick2 = false;
@@ -433,7 +515,7 @@
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  function layout() { build(); wave(); limits(); fit(); pose(); trains.forEach(function (t) { t(); }); sizeBar(); page(); draw(); }
+  function layout() { build(); phoneLines(); wave(); limits(); fit(); pose(); trains.forEach(function (t) { t(); }); sizeBar(); page(); draw(); }
   addEventListener('resize', layout); addEventListener('load', layout); if (document.fonts) document.fonts.ready.then(layout); layout(); face();
 
   /* ---------- quote form ---------- */

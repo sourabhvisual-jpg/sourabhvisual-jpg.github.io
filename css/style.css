@@ -21,6 +21,7 @@ section{position:relative;overflow-x:clip}
 .btn.light{background:#fff;color:var(--ink)}
 .btn.small{min-height:44px;padding:0 18px;font-size:16px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
+.plans .nb{font-weight:inherit;text-decoration:none;white-space:nowrap}
 
 /* ---------- header ---------- */
 .top{position:sticky;top:0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:clamp(12px,2vw,28px);padding-inline:var(--g);background:var(--ink);color:#fff}
@@ -199,31 +200,81 @@ body:has(dialog[open]){overflow:hidden}
   .scene-text{gap:10px}.scene-text p{font-size:16px}.scene-text .small{display:none}.scene-text .btn{min-height:46px}
   .stage3d{--h:max(260px,calc(100svh - var(--bar) - 330px));align-self:center}
 }
+/* ---------- phone: its own layout ----------
+   One left line for everything, every video whole, one idea per screen. */
+.ph-only,.stops{display:none}
 @media(max-width:760px){
-  body{font-size:16px}:root{--bar:60px}
-  .kind{font-size:11.4vw}
-  .hero-top{display:block}.hero-text{padding:20px var(--g) 18px;gap:12px}.hero h1{font-size:clamp(33px,9.6vw,46px)}
-  .scene{height:200svh}
-  .hero-text p{font-size:16px}.hero-text .proof{font-size:17px}.hero-top{position:relative}
-  .hero-text .row{position:absolute;z-index:2;left:var(--g);bottom:14px}.hero-text .row .btn{display:none}.hero-text .row #loud{display:inline-flex;min-height:46px;padding:0 18px;background:var(--ink);box-shadow:none}
-  .viewer{width:100%;min-width:0;aspect-ratio:auto;height:clamp(330px,calc(100svh - 443px),600px)}
-  .viewer video{object-position:50% 12%}.viewer{background-position:50% 12%}
-  .hint{display:none}.transport{gap:2px;padding-inline:6px var(--g)}.tc{min-width:4.6em;font-size:16px;margin-left:2px}.now{flex:1;justify-content:flex-start;font-size:15px}.now u{margin-left:auto}
+  body{font-size:16px}:root{--bar:60px;--g:16px}
+  .ph-only{display:block}.pc,.train{display:none}
+  .kind{font-size:10.4vw;line-height:1}h2{font-size:9.4vw}
+  #clients,#story,#docs,#services,.pad{padding-top:56px}
+
+  /* first screen: the whole 9:16 showreel with its buttons beside it, like a reel */
+  .hero{display:grid;grid-template-columns:auto minmax(48px,1fr);grid-template-rows:auto auto 1fr auto auto auto auto;gap:12px;padding:16px 0 28px var(--g);align-items:end}
+  .hero-top,.hero-text,.panel,.transport{display:contents}
+  .hero-text .row,.hint,.tc{display:none}
+  .hero h1{grid-area:1/1/2/3;font-size:min(7.7vw,34px);line-height:1.02;padding-right:var(--g)}
+  .hero-text .proof{grid-area:2/1/3/3;font-size:16px;line-height:1.35;padding-right:var(--g)}
+  .viewer{grid-area:3/1/5/2;min-width:0;width:auto;height:clamp(380px,calc(100svh - var(--bar) - 162px),calc((100vw - 92px)*16/9));aspect-ratio:9/16;border-radius:8px;overflow:hidden}
+  .viewer video{object-position:50% 50%}
+  .tbtn{width:48px;height:48px;border-radius:50%;background:#2a2d35;justify-self:end;margin-right:var(--g)}.tbtn svg{width:26px;height:26px}
+  #play{grid-area:3/2/4/3;align-self:end}#sound{grid-area:4/2/5/3;background:var(--orange);color:var(--ink)}
+  .now{grid-area:5/1/6/3;font-size:16px;padding-right:var(--g)}.now u{margin-left:auto}
+  .tl{grid-area:6/1/7/3;margin-left:calc(var(--g)*-1);background:var(--panel)}
+  .hero-text>p:not(.proof){grid-area:7/1/8/3;font-size:16px;padding:6px var(--g) 0 0}
   .tl-in{width:calc(var(--beats)*44px)}.ph{left:50%;margin-left:-1px}
-  .roll li{gap:14px 16px;align-items:start}.roll li>div:last-child{grid-column:1/-1}.jump{font-size:17vw}.logos img{height:26px}.logos .crex{height:40px}
-  /* coaches of two heights, both standing on the rail */
-  .train{--h:56vw}.car.tall{--h:92vw}.car{padding-right:10px}.car .txt{height:88px}.train-bar span{font-size:15px}
-  .screen{height:62vw;min-height:0}.screen .clip::after{width:50px;height:50px;background-size:28px;bottom:16px}
-  .bill{grid-template-columns:minmax(0,1fr);gap:10px}.bill button{padding:14px 0 10px}
-  .cmp{aspect-ratio:3/2}.cmp-line b{width:52px;height:52px;margin:-26px}
-  .fields{grid-template-columns:minmax(0,1fr)}
-  .about{grid-template-columns:minmax(0,1fr)}.tools{grid-column:auto}.me{width:min(58vw,240px)}
-  form .row .btn{flex:1 1 100%}
+
+  /* clients: words on the line, faces on the right */
+  .roll{margin-top:24px}.roll li{grid-template-columns:minmax(0,1fr) 68px;gap:14px 16px;padding:22px 0;align-items:start}
+  .roll .face{grid-area:1/2;width:68px}.roll li>div{grid-column:1}.roll li>div:nth-of-type(1){grid-row:1}.roll li>div:last-child{grid-column:1/-1}
+  .roll p,.head p,.about p,.plans p{text-wrap:pretty}.bill h3,.roll li:first-child div:last-child p{text-wrap:balance}
+  .roll h3{font-size:26px}.jump{font-size:17vw}.logos{flex-wrap:nowrap;gap:16px;margin-bottom:12px}.logos img{height:auto;width:0;flex:4.6}.logos .crex{height:auto;flex:3.4}
+  .method{font-size:15px;margin-top:16px;padding-bottom:56px}
+
+  /* the paper scene fills the screen */
+  .scene{height:210svh}.scene-pin{padding-top:16px;gap:8px}
+  .scene-text{gap:4px}.scene-text p{font-size:16px}
+  .stage3d{--h:min(calc(100svh - var(--bar) - 118px),calc((100vw - 32px)*16/9));align-self:start}
+  .scene-pin{--h:min(calc(100svh - var(--bar) - 118px),calc((100vw - 32px)*16/9))}
+  #voxPlay{position:absolute;z-index:3;top:calc(var(--h) + 18px);left:calc(50% - var(--h)*9/32 + 12px);transition:opacity .25s;width:50px;height:50px;min-height:0;padding:0;border-radius:50%;font-size:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 5.5v13l10-6.5z' fill='%230d0e11'/%3E%3C/svg%3E") center/28px no-repeat}
+
+  @supports selector(:has(a)){.scene-pin:not(:has(.stage3d.live)) #voxPlay{opacity:0}}
+
+  /* the train stops at every video */
+  .stops{display:block;padding:8px 0 52px}.stops.wide{padding:28px 0 36px}
+  .stops h3{font-size:22px;font-weight:700;margin-bottom:12px}
+  .stops.wide{--w:calc(100vw - var(--g)*2);--h:calc(var(--w)*9/16)}
+  .stops.tall{--h:clamp(380px,calc(100svh - var(--bar) - 140px),calc((100vw - var(--g)*2)*16/9));--w:calc(var(--h)*9/16)}
+  .stops .view{position:relative;height:var(--h);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .stops .clip{position:absolute;top:0;left:calc(50% - var(--w)/2);width:var(--w);height:var(--h);will-change:transform;-webkit-touch-callout:none}
+  .stops.in .clip::after{opacity:1}
+  .stops .rail{margin-top:10px}
+  .foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px;align-items:start;padding-top:12px}
+  .cap{padding-right:10px;min-height:66px}.cap h4{margin:0;font-size:min(5vw,19px);font-weight:680;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}.cap p{font-size:15px;margin-top:2px}
+  .foot button{width:46px;height:46px;display:grid;place-items:center;border-radius:6px;background:var(--ink);color:#fff}.foot svg{width:22px;height:22px;fill:currentColor}
+  .stops .t-go,.stops.held .t-stop{display:none}.stops.held .t-go{display:block}
+
+  .duel{gap:16px;padding-bottom:56px}.duel p{margin-top:8px;font-size:16px;max-width:none}
+  .cmp-line b{width:52px;height:52px;margin:-26px}.tag{bottom:12px;padding:6px 12px;font-size:15px}.tag.l{left:12px}.tag.r{right:12px}
+  .head{gap:12px}.head p{font-size:16px}
+  .screen{height:56.25vw;min-height:0;margin-top:24px}.screen .clip::after{width:50px;height:50px;background-size:28px;bottom:14px}
+  .bill{grid-template-columns:minmax(0,1fr);gap:10px;padding-block:20px 56px}.bill button{padding:14px 0 0}
+
+  /* services: title and arrow on one row, the text under it at full width */
+  .plans{margin-top:24px}.plans a{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:20px 0}
+  .plans h3{grid-area:1/1;font-size:min(6.4vw,26px)}.plans p{grid-area:2/1/3/3}.plans a>span{grid-area:1/2;font-size:16px}
+
+  .about{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:56px}.about div{font-size:17px;gap:12px}.about h2{margin-bottom:0;text-align:center}
+  .me{justify-items:center;justify-self:center;width:auto;gap:12px;font-size:17px}.me img{width:min(56vw,230px)}
+  .tools{grid-column:auto}
+  .contact{gap:28px}.contact>div>p{margin-top:12px;font-size:17px}
+  .fields{grid-template-columns:minmax(0,1fr)}form .row .btn{flex:1 1 100%}
 }
 @media(min-width:761px) and (max-width:900px){.hero-text p{font-size:16px}}
 @media(min-width:761px) and (max-width:1100px){.car .txt{height:112px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
   .scene{height:auto}.scene-pin{position:relative;top:0}
+  .scene-pin #voxPlay{opacity:1!important}
   .train .view{overflow-x:auto;perspective:none}.train-bar,.rail i{display:none}
 }
