@@ -320,7 +320,7 @@
   }
   function wave() {
     var c = $('a1'), w = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!w) return;
-    c.width = w * d; c.height = h * d; var g = c.getContext('2d'); g.scale(d, d); g.fillStyle = '#6f7686';
+    c.width = w * d; c.height = h * d; var g = c.getContext('2d'); g.scale(d, d); g.fillStyle = '#6f8be0';
     var n = Math.floor(w / 4);
     for (var i = 0; i < n; i++) { var p = SHOWREEL.peaks[Math.floor(i / n * SHOWREEL.peaks.length)] / 99, y = Math.max(2, p * (h - 2)); g.fillRect(i * 4, (h - y) / 2, 2.4, y); }
   }
@@ -446,6 +446,10 @@
     if (!es[0].isIntersecting || swept || calm) return; swept = true; me.disconnect(); var t0 = performance.now();
     (function go(now) { if (touched) return; var u = clamp((now - t0) / 2600, 0, 1); range.value = 50 + 34 * Math.sin(u * Math.PI * 2) * (1 - u * .3); line(); if (u < 1) requestAnimationFrame(go); else { range.value = 50; line(); } })(t0);
   }, { threshold: .6 }).observe(cmp);
+
+  /* ---------- moving blue glow: rests while it is off screen ---------- */
+  var glowSeen = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); }); });
+  document.querySelectorAll('.glow').forEach(function (g) { glowSeen.observe(g); });
 
   /* ---------- paper scene ---------- */
   var scene = $('scene'), st = $('stage3d'), world = $('world'), loop = $('voxLoop'), D = 3045, S = 1, live = false, tx = 0, ty = 0, gx = 0, gy = 0, sceneIn = false, sceneOn = false, loopAsked = false;

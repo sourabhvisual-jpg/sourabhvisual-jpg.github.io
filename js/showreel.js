@@ -4,11 +4,11 @@ var SHOWREEL = {
   beats: 32, dur: 21.3333,
   wide: [[3,"everest"],[2,"moon"],[1,"moon"],[1,"moon"],[2,"titanic"],[1,"ishan"],[1,"auction"],[2,"psl"],[2,"octopus"],[1,"moon"],[1,"moon"],[2,"shivani"],[2,"flight"],[2,"moon"],[2,"titanic"],[2,"vox"],[1,"moon"],[2,"shivani"],[2,"moon"]],
   tall: [[3,"everest"],[2,"moon"],[2,"octopus"],[2,"shivani"],[2,"titanic"],[2,"anant"],[2,"shivani"],[2,"flight"],[2,"shivani"],[2,"vox"],[2,"shivani"],[2,"moon"],[2,"shivani"],[2,"shivani"],[3,"titanic"]],
-  /* label, clip colour (orange motion graphics, white storytelling, grey documentaries), what opens */
+  /* label, clip colour (blue motion graphics, white storytelling, grey documentaries), what opens */
   names: {
-    moon: ["Why we went back to the Moon", "#8d93a3", "nasa"], vox: ["Vox-style animation", "#ff5a14", "#trainMotion"],
-    everest: ["Mount Everest", "#ff5a14", "vox-everest"], titanic: ["The only voyage of the Titanic", "#ff5a14", "vox-titanic-wide"],
-    octopus: ["An octopus has three hearts", "#ff5a14", "vox-octopus"], flight: ["The first flight", "#ff5a14", "vox-first-flight-wide"],
+    moon: ["Why we went back to the Moon", "#8f9cc4", "nasa"], vox: ["Vox-style animation", "#38a8ff", "#trainMotion"],
+    everest: ["Mount Everest", "#38a8ff", "vox-everest"], titanic: ["The only voyage of the Titanic", "#38a8ff", "vox-titanic-wide"],
+    octopus: ["An octopus has three hearts", "#38a8ff", "vox-octopus"], flight: ["The first flight", "#38a8ff", "vox-first-flight-wide"],
     shivani: ["Reels for Shivani Shukla", "#ffffff", "#story"], anant: ["Anant Tyagi on YouTube", "#ffffff", "#story"],
     ishan: ["Ishan Kishan’s Comeback", "#ffffff", "yt:BBSUaGsEv9g"], psl: ["IPL Stars Moving to PSL", "#ffffff", "yt:h6UDEd2xo5w"],
     auction: ["IPL 2027 Auction Winners", "#ffffff", "yt:sE8l3t6vwM0"]
