@@ -1,0 +1,32 @@
+CREDITS
+
+MUSIC (showreel-wide.mp4 and showreel-tall.mp4)
+  "very dark hip hop beat 90 bpm" by exotonestudio
+  Licence: CC0 1.0 (public domain, no credit needed)
+  https://freesound.org/people/exotonestudio/sounds/416988
+  Found through Openverse. Volume lowered by 5 dB.
+
+FONT (css/fonts)
+  Archivo by Omnibus-Type. SIL Open Font License 1.1.
+  https://fonts.google.com/specimen/Archivo
+
+PICTURES IN THE VOX-STYLE CLIPS AND THE PAPER SCENE
+  All pictures were cut out, recoloured and edited.
+
+  Everest: "Mount Everest, Nepal, Himalayas" by Vyacheslav Argenberg, CC BY 4.0, edited
+    https://commons.wikimedia.org/wiki/File:Mount_Everest,_Nepal,_Himalayas.jpg
+    https://creativecommons.org/licenses/by/4.0
+  Iceberg: "Iceberg - NOAA" by NOAA's National Ocean Service, CC BY 2.0, edited
+    https://commons.wikimedia.org/wiki/File:Iceberg_-_NOAA.jpg
+    https://creativecommons.org/licenses/by/2.0
+
+  Public domain, CC0 or open licence, no credit needed:
+  First flight photo, 17 December 1903   https://commons.wikimedia.org/wiki/File:First_flight2.jpg
+  Stopwatch, Liilia Moroz, CC0           https://commons.wikimedia.org/wiki/File:Stopwatch_made_in_USSR.jpg
+  Octopus print, Ernst Haeckel and Adolf Giltsch, 1904, Library of Congress
+    https://commons.wikimedia.org/wiki/File:Lower_left_detail,_Gamochonia._-_Trichterkraken_LCCN2015648938_(cropped).jpg
+  Titanic, F. G. O. Stuart, 10 April 1912   https://commons.wikimedia.org/wiki/File:RMS_Titanic_3_(cropped_to_ship).jpg
+  Map: Natural Earth                     https://www.naturalearthdata.com
+  Newspaper scraps: National Intelligencer 1813 and The Daily Express (San Antonio) 1907, Wikimedia Commons
+  Paper creases, fibres and dust: ambientCG.com, CC0
+  Fonts in the clips: Archivo and Instrument Serif, SIL Open Font License

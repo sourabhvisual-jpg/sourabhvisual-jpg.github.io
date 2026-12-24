@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourabh | Video Editor &amp; Motion Designer</title>
+<meta name="description" content="Video editor and motion designer for creators and brands. YouTube videos, Reels and Vox-style motion graphics.">
+<meta name="theme-color" content="#0d0e11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sourabh | Video Editor &amp; Motion Designer">
+<meta property="og:description" content="YouTube videos, Reels and Vox-style motion graphics.">
+<meta property="og:url" content="https://sourabhvisual-jpg.github.io/">
+<meta property="og:image" content="https://sourabhvisual-jpg.github.io/media/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d0e11'/%3E%3Cpath d='M22 12h20v14L32 36 22 26z' fill='%23ff5a14'/%3E%3Cpath d='M30 32h4v20h-4z' fill='%23ff5a14'/%3E%3C/svg%3E">
+<link rel="preload" href="css/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#motion">Skip to the work</a>
+
+<header class="top" id="top">
+  <a class="name" href="#intro">Sourabh</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#clients">Clients</a>
+    <a href="#motion">Motion graphics</a>
+    <a href="#story">Storytelling</a>
+    <a href="#docs">Documentary</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="btn small" href="#contact">Get a quote</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="pagebar" id="pagebar" aria-hidden="true"><i id="pagehead"></i></div>
+</header>
+
+<main>
+<section id="intro" class="hero">
+  <div class="hero-top">
+    <div class="hero-text">
+      <h1>I edit videos that keep people watching.</h1>
+      <p>Video editor and motion designer for creators and brands. YouTube videos, Reels and <span style="white-space:nowrap">Vox-style</span> motion graphics.</p>
+      <div class="row">
+        <a class="btn" href="#contact">Get a quote</a>
+        <button class="btn line" type="button" id="loud">Watch with sound</button>
+      </div>
+    </div>
+    <div class="viewer" id="viewer">
+      <video id="reel" muted loop playsinline preload="auto" aria-label="Showreel of my client work"></video>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="transport">
+      <button type="button" class="tbtn" id="play" aria-label="Pause the showreel"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg></button>
+      <button type="button" class="tbtn" id="sound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9z"/><path class="i-on" d="M15 8.5a5 5 0 0 1 0 7M17.6 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-off" d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <span class="tc" id="tc" aria-hidden="true">00:00:00</span>
+      <button type="button" class="now" id="now"><i></i><span id="nowName">Showreel</span><u id="nowDo">Watch it</u></button>
+      <span class="hint">Drag the timeline to scrub</span>
+    </div>
+    <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Showreel timeline" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0">
+      <div class="tl-in" id="tlIn">
+        <div class="ruler" id="ruler"></div>
+        <div class="v1" id="v1"></div>
+        <canvas class="a1" id="a1"></canvas>
+        <i class="load" id="load"></i>
+      </div>
+      <i class="ph" id="ph"></i>
+    </div>
+  </div>
+</section>
+
+<section id="clients" class="white">
+  <div class="wrap">
+    <h2>The people I edit for</h2>
+    <ul class="roll">
+      <li>
+        <img class="face" src="media/img/anant-tyagi.jpg" alt="" width="104" height="104" loading="lazy">
+        <div><h3>Anant Tyagi</h3><p>JioStar anchor and cricket commentator. I edit his YouTube videos, with the motion graphics and the sound.</p></div>
+        <div>
+          <p class="jump" id="lift"><b id="was"></b><svg viewBox="0 0 120 60" aria-label="to"><path d="M2 30h110M88 6l26 24-26 24" fill="none" stroke="currentColor" stroke-width="9"/></svg><b id="is"></b></p>
+          <p>views on a typical video, before me and with my edit</p>
+        </div>
+      </li>
+      <li>
+        <img class="face" src="media/img/shivani-shukla.jpg" alt="" width="104" height="104" loading="lazy">
+        <div><h3>Shivani Shukla</h3><p>That Cricket Muse. I edit her cricket reels, with player cards, stats and captions.</p></div>
+        <div>
+          <div class="logos">
+            <img src="media/img/sbi-life.png" alt="SBI Life" width="480" height="87" loading="lazy">
+            <img class="crex" src="media/img/crex.png" alt="Crex" width="517" height="192" loading="lazy">
+            <img src="media/img/kingfisher.png" alt="Kingfisher" width="480" height="112" loading="lazy">
+          </div>
+          <p>Brand campaigns edited as part of campaigns with Shivani Shukla × Lucknow Super Giants</p>
+        </div>
+      </li>
+      <li>
+        <svg class="face" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="52" fill="#0d0e11"/><path d="M42 33v38l31-19z" fill="#ff5a14"/></svg>
+        <div><h3>A motion graphics agency</h3><p>I edit and animate explainer films and reels for them.</p></div>
+        <div><p>Their videos are private, so they aren’t shown here.</p></div>
+      </li>
+    </ul>
+    <p class="method">Typical means the middle video by views, so one big hit doesn’t change it. <span id="beat"></span> of my <span id="count"></span> videos for Anant have more views than every one of the <span id="count0"></span> long videos before them (September to October 2025). YouTube views checked <span id="checked"></span>.</p>
+  </div>
+</section>
+
+<section id="motion" class="orange">
+  <div class="scene" id="scene">
+    <div class="scene-pin">
+      <div class="scene-text">
+        <h2 class="kind">Motion graphics</h2>
+        <p>Vox-style paper collage with type, maps and numbers. This frame is 17 pieces of paper in real 3D. Keep scrolling and it comes together, then it plays.</p>
+        <button class="btn" type="button" id="voxPlay">Watch the clip</button>
+      </div>
+      <div class="stage3d" id="stage3d"><div class="world" id="world"></div><video id="voxLoop" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
+    </div>
+  </div>
+  <div class="train" id="trainMotion" data-label="Motion graphics videos"></div>
+</section>
+
+<section id="story" class="white">
+  <div class="wrap head">
+    <h2 class="kind">Storytelling</h2>
+    <p>You talk to the camera. I shape it into a story with cuts, captions, player cards, stats and sound.</p>
+  </div>
+  <div class="train" id="trainStory" data-label="Storytelling videos"></div>
+  <div class="wrap duel">
+    <div>
+      <h3 class="big">The same ten seconds, raw and edited</h3>
+      <p>Drag the line. On the left is the camera file, on the right is the finished cut.</p>
+    </div>
+    <div class="cmp" id="cmp">
+      <canvas id="cmpCanvas" width="1280" height="720"></canvas>
+      <span class="tag l">Raw</span><span class="tag r">Edited</span>
+      <i class="cmp-line" aria-hidden="true"><b></b></i>
+      <input type="range" min="0" max="100" step="0.1" value="50" id="cmpRange" aria-label="Move between raw footage and the finished edit">
+    </div>
+  </div>
+</section>
+
+<section id="docs" class="ink">
+  <div class="wrap head">
+    <h2 class="kind">Documentary</h2>
+    <p>A real story told with archive pictures, type and sound. I make my own films to try new styles.</p>
+  </div>
+  <div class="screen" id="screen"></div>
+  <div class="wrap"><ul class="bill" id="bill"></ul></div>
+</section>
+
+<section id="services" class="white">
+  <div class="wrap">
+    <div class="head">
+      <h2>You record. I handle the edit.</h2>
+      <p>Videos per month, delivery schedule and revisions are planned around your content.</p>
+    </div>
+    <ul class="plans">
+      <li><a href="#contact" data-pick="YouTube long form|Shorts"><h3>YouTube and Shorts</h3><p>Long videos built around retention, with motion graphics and sound design, plus Shorts cut from every video.</p><span>Get a quote</span></a></li>
+      <li><a href="#contact" data-pick="Reels|Shorts"><h3>Reels and Shorts</h3><p>Regular vertical videos for Instagram and YouTube. Hook-first editing, captions and B-roll, delivered weekly.</p><span>Get a quote</span></a></li>
+      <li><a href="#contact" data-pick="Motion graphics"><h3>Motion graphics</h3><p>Explainers and story videos animated from your script, with collage, type, maps and charts. Vertical or widescreen.</p><span>Get a quote</span></a></li>
+      <li><a href="#contact" data-pick="Podcast clips"><h3>Podcast to clips</h3><p>One podcast becomes a month of short content. Best moments picked for you, reframed with captions, ready to post.</p><span>Get a quote</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="about" class="white">
+  <div class="wrap about">
+    <h2>Hi, I’m Sourabh.</h2>
+    <div>
+      <p>I’m a video editor and motion designer working with creators, brands and businesses. I specialise in YouTube videos, Reels, documentaries and motion graphics.</p>
+      <p>My focus is simple: every cut should keep people watching. Strong hooks, clean pacing and visuals that follow the story.</p>
+      <p class="clients">I edit for <a href="https://instagram.com/anantyagi" target="_blank" rel="noopener">Anant Tyagi</a>, <a href="https://instagram.com/thatcricketmuse" target="_blank" rel="noopener">Shivani Shukla</a> and a motion graphics agency.</p>
+    </div>
+    <ul class="tools" aria-label="Tools I use"><li>Premiere Pro</li><li>After Effects</li><li>DaVinci Resolve</li><li>Photoshop</li><li>Remotion</li></ul>
+  </div>
+</section>
+
+<section id="contact" class="orange pad">
+  <div class="wrap contact">
+    <div>
+      <h2>Tell me about your next video</h2>
+      <p>Fill this in and your message is written for you. Send it by email and I’ll reply with a plan.</p>
+      <ul class="direct">
+        <li><a href="mailto:contactsourabhpathak@gmail.com?subject=Video%20editing%20project">contactsourabhpathak@gmail.com</a></li>
+        <li><a href="https://instagram.com/sourabh.visual" target="_blank" rel="noopener">@sourabh.visual on Instagram</a></li>
+      </ul>
+    </div>
+    <form id="qform" novalidate>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="chips" id="svc">
+          <label><input type="checkbox" value="YouTube long form"><span>YouTube long form</span></label>
+          <label><input type="checkbox" value="Shorts"><span>YouTube Shorts</span></label>
+          <label><input type="checkbox" value="Reels"><span>Instagram Reels</span></label>
+          <label><input type="checkbox" value="Podcast clips"><span>Podcast to clips</span></label>
+          <label><input type="checkbox" value="Documentary"><span>Documentary</span></label>
+          <label><input type="checkbox" value="Motion graphics"><span>Motion graphics</span></label>
+        </div>
+      </fieldset>
+      <div class="fields">
+        <label>Your name<input id="qname" type="text" autocomplete="name"></label>
+        <label>Channel or Instagram link (optional)<input id="qlink" type="text"></label>
+        <label>Videos per month<select id="qcount"><option value="">Not sure yet</option><option>1 to 4</option><option>5 to 10</option><option>10 to 20</option><option>More than 20</option><option>One-time project</option></select></label>
+        <label>Delivery needed<select id="qdel"><option>Flexible</option><option>Within 24 hours</option><option>2 to 3 days</option><option>Within a week</option></select></label>
+        <label class="full">Anything else? (optional)<textarea id="qmsg" rows="3"></textarea></label>
+      </div>
+      <p class="err" id="qerr" role="alert"></p>
+      <div class="row">
+        <button class="btn" type="submit" value="mail">Send by email</button>
+        <button class="btn line" type="submit" value="gmail">Send with Gmail</button>
+      </div>
+    </form>
+  </div>
+  <footer class="wrap">© <span id="yr">2026</span> Sourabh. Client videos belong to their owners. <a href="media/video/CREDITS.txt">Music and photo credits</a></footer>
+</section>
+</main>
+
+<dialog id="player" aria-label="Video player">
+  <div class="stage" id="stage"></div>
+  <div class="dlg-bar"><span id="dlgTitle"></span><button type="button" class="btn light small" id="closePlayer">Close</button></div>
+</dialog>
+
+<script src="js/videos.js"></script>
+<script src="js/showreel.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
